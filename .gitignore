@@ -1,0 +1,5 @@
+# Local design exploration workbench (not deployed to GitHub Pages)
+design-lab/
+__pycache__/
+*.pyc
+.DS_Store

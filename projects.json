@@ -1,0 +1,141 @@
+{
+  "person": {
+    "name": "Teruhisa Haruguchi",
+    "location": "San Francisco",
+    "kicker": "Index of Personal Works · 2026",
+    "heroTitle": "Small software crafted for <em>family, travel</em>, and quiet utility.",
+    "intro": "Welcome! This is a collection of apps and tools I've built for family learning, smoother travel, photography, and everyday Mac workflows. Feel free to explore or try any of them out.",
+    "githubUrl": "https://github.com/teruhisa",
+    "linkedinUrl": "https://www.linkedin.com/in/teruhisa-haruguchi-4b9bb5b/",
+    "experience": [
+      {
+        "org": "Google",
+        "role": "Senior Staff Software Engineer, Play Monetization"
+      },
+      {
+        "org": "Flickr / Yahoo",
+        "role": "Frontend Engineer"
+      }
+    ],
+    "education": [
+      {
+        "school": "Cornell University",
+        "degree": "M.Eng., Computer Graphics"
+      },
+      {
+        "school": "Lafayette College",
+        "degree": "B.S., Computer Science & Mathematics"
+      }
+    ]
+  },
+  "projects": [
+    {
+      "id": "kazoku-kanjistep",
+      "navLabel": "KanjiStep",
+      "name": "Kazoku KanjiStep",
+      "category": "Family & Learning",
+      "platform": "iPad & Web App",
+      "year": "2026",
+      "frameMode": "cover",
+      "image": "assets/kazoku-kanjistep-hero.jpg",
+      "imageAlt": "Kazoku KanjiStep displayed on an iPad with Apple Pencil kanji practice and parent sync on an iPhone",
+      "summary": "A free Japanese kanji practice app built for parents and kids to study together — supporting Apple Pencil handwriting from 1st grade through middle school with effortless parent-child cloud sync.",
+      "whyBuilt": "Built so kids can practice handwriting kanji naturally on an iPad with Apple Pencil while parents follow progress effortlessly across devices.",
+      "highlights": [
+        "1,026 elementary + Joyo kanji",
+        "Apple Pencil 4×4 handwriting",
+        "Parent-child cloud sync"
+      ],
+      "tags": ["Apple Pencil", "Cloudflare Workers", "Durable Objects"],
+      "primaryUrl": "https://kazoku-kanjistep.kanjistep.workers.dev/",
+      "primaryLabel": "Open Live App",
+      "repoUrl": "https://github.com/teruhisa/kazoku-kanjistep"
+    },
+    {
+      "id": "skyline-flight-tracker",
+      "navLabel": "Skyline",
+      "name": "Skyline Flight Tracker",
+      "category": "Travel & Aviation",
+      "platform": "Mobile Web PWA",
+      "year": "2026",
+      "frameMode": "contain",
+      "image": "assets/skyline-radar.jpg",
+      "imageAlt": "Skyline Flight Tracker showing live SFO runway queues and departures",
+      "summary": "A lightweight mobile flight tracker that works even in Airplane Mode — featuring live airport takeoff queues, offline maps, United free Wi-Fi bridge support, and Google Calendar sync.",
+      "whyBuilt": "Wanted a fast, ad-free flight companion for family trips that still shows where you are in the sky when in-flight Wi-Fi drops out.",
+      "highlights": [
+        "Airplane Mode offline maps",
+        "Live takeoff queue radar",
+        "Google Calendar sync"
+      ],
+      "tags": ["Mobile PWA", "Offline Maps", "Cloudflare Pages"],
+      "primaryUrl": "https://skyline-flight-tracker.pages.dev",
+      "primaryLabel": "Launch Tracker",
+      "repoUrl": "https://github.com/teruhisa/skyline-flight-tracker"
+    },
+    {
+      "id": "carddock",
+      "navLabel": "CardDock",
+      "name": "CardDock",
+      "category": "macOS Utilities",
+      "platform": "macOS Menu Bar",
+      "year": "2026",
+      "frameMode": "cover",
+      "image": "assets/carddock-hero.jpg",
+      "imageAlt": "CardDock macOS menu-bar SD card importer showing trip clustering and EXIF clock offset",
+      "summary": "A one-click Mac menu-bar helper that automatically clusters camera SD card photos and videos by trip, fixes camera clock drift using your phone, and verifies every copied file with SHA-256.",
+      "whyBuilt": "After family trips with multiple cameras and drones, importing SD cards without losing files or mixing up photo timestamps needed to be effortless.",
+      "highlights": [
+        "Smart trip clustering",
+        "Phone-anchored EXIF sync",
+        "SHA-256 verified offloads"
+      ],
+      "tags": ["SwiftUI", "macOS", "Photography"],
+      "primaryUrl": "https://github.com/teruhisa/carddock/releases/latest",
+      "primaryLabel": "Download for macOS",
+      "repoUrl": "https://github.com/teruhisa/carddock"
+    },
+    {
+      "id": "blueflip",
+      "navLabel": "BlueFlip",
+      "name": "BlueFlip",
+      "category": "macOS Utilities",
+      "platform": "macOS Menu Bar",
+      "year": "2026",
+      "frameMode": "contain",
+      "image": "assets/blueflip-shot.png",
+      "imageAlt": "BlueFlip macOS menu-bar popover switching keyboard, trackpad, and headphones",
+      "summary": "A focused Mac menu-bar switch that hands off your headphones, keyboard, and mouse between two Macs in one click — with Dark-Wake-safe headset auto-connect and Sparkle auto-updates.",
+      "whyBuilt": "Switching headphones and peripherals between a work Mac and personal Mac every evening shouldn't require five trips into System Settings.",
+      "highlights": [
+        "One-click dual-Mac handoff",
+        "Dark-Wake-safe auto-connect",
+        "Sparkle 2 auto-updates"
+      ],
+      "tags": ["Swift", "macOS", "Bluetooth"],
+      "primaryUrl": "https://github.com/teruhisa/blueflip/releases/latest",
+      "primaryLabel": "Download for macOS",
+      "repoUrl": "https://github.com/teruhisa/blueflip"
+    }
+  ],
+  "archive": [
+    {
+      "name": "tfjs-core",
+      "year": "2018",
+      "summary": "WebGL-accelerated linear algebra and autodiff in TypeScript.",
+      "url": "https://github.com/teruhisa/tfjs-core"
+    },
+    {
+      "name": "WebGL-Inspector",
+      "year": "2014",
+      "summary": "WebGL graphics debugging and frame inspection toolkit.",
+      "url": "https://github.com/teruhisa/WebGL-Inspector"
+    },
+    {
+      "name": "FlickrEx",
+      "year": "2013",
+      "summary": "Flickr photo browsing extension exploring richer presentation.",
+      "url": "https://github.com/teruhisa/FlickrEx"
+    }
+  ]
+}
