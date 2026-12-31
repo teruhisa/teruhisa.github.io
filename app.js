@@ -36,7 +36,7 @@
           <div class="hero-aside">
             <p>${esc(person.intro)}</p>
             <div class="quick-toc" aria-label="Quick section jump">
-              ${projects.map((p, i) => `<a href="#${esc(p.id)}">0${i + 1} ${esc(p.navLabel || p.name)}</a>`).join("")}
+              ${projects.map(p => `<a href="#${esc(p.id)}">${esc(p.navLabel || p.name)}</a>`).join("")}
               <a href="#about">About ↓</a>
             </div>
           </div>
@@ -46,7 +46,7 @@
           ${projects.map((p, i) => `
             <article class="spread ${i % 2 === 1 ? "flip" : ""}" id="${esc(p.id)}">
               <div class="spread-copy">
-                <div class="spread-num">No. 0${i + 1} — ${esc(p.category)}</div>
+                <div class="spread-num">${esc(p.category)}</div>
                 <h2>${esc(p.name)}</h2>
                 <p class="spread-lead">${esc(p.summary)}</p>
                 <blockquote class="spread-why">“${esc(p.whyBuilt)}”</blockquote>
