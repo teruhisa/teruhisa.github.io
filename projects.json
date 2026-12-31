@@ -26,6 +26,13 @@
         "school": "Lafayette College",
         "degree": "B.S., Computer Science & Mathematics"
       }
+    ],
+    "publications": [
+      {
+        "title": "Chip-Based Physical Gift Card Redemption",
+        "venue": "Technical Disclosure Commons · Defensive Publication (2026)",
+        "url": "https://www.tdcommons.org/dpubs_series/11462/"
+      }
     ]
   },
   "projects": [

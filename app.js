@@ -94,6 +94,17 @@
                 <li><strong>${esc(e.school)}</strong><span class="concise-sub">${esc(e.degree)}</span></li>
               `).join("")}
             </ul>
+            ${Array.isArray(person.publications) && person.publications.length ? `
+              <h3 class="sub-colophon-head">Patent &amp; Publications</h3>
+              <ul class="concise-list">
+                ${person.publications.map(pub => `
+                  <li>
+                    <a class="pub-link" href="${esc(pub.url)}" target="_blank" rel="noreferrer">${esc(pub.title)} ↗</a>
+                    <span class="concise-sub">${esc(pub.venue)}</span>
+                  </li>
+                `).join("")}
+              </ul>
+            ` : ""}
           </div>
 
           <div id="archive">

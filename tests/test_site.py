@@ -49,6 +49,8 @@ class ProductionSiteTests(unittest.TestCase):
         self.assertEqual(person["linkedinUrl"], "https://www.linkedin.com/in/teruhisa-haruguchi-4b9bb5b/")
         self.assertEqual(person["githubUrl"], "https://github.com/teruhisa")
         self.assertIn("Senior Staff Software Engineer", person["experience"][0]["role"])
+        self.assertTrue(person.get("publications"))
+        self.assertEqual(person["publications"][0]["url"], "https://www.tdcommons.org/dpubs_series/11462/")
 
         ids = [p["id"] for p in data["projects"]]
         self.assertEqual(ids, ["kazoku-kanjistep", "skyline-flight-tracker", "carddock", "blueflip"])

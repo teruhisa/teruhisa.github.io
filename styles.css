@@ -388,6 +388,22 @@ a:focus-visible {
   color: var(--muted);
 }
 
+.sub-colophon-head {
+  margin-top: 28px;
+}
+
+.pub-link {
+  display: inline-block;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1.5px solid var(--accent);
+  padding: 4px 0 2px;
+  line-height: 1.4;
+}
+
+.pub-link:hover { color: var(--accent); }
+
 .profile-links {
   display: flex;
   gap: 16px;
