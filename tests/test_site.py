@@ -82,6 +82,7 @@ class ProductionSiteTests(unittest.TestCase):
             js = resp.read().decode("utf-8")
             for marker in ("section-nav", "IntersectionObserver", "LinkedIn Profile", "./projects.json"):
                 self.assertIn(marker, js)
+            self.assertNotIn('data-section="archive"', js)
 
         for extra in ("/404.html", "/assets/favicon.svg"):
             with urllib.request.urlopen(self._url(extra)) as resp:

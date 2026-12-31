@@ -19,7 +19,6 @@
           <nav class="section-nav" aria-label="Jump to section">
             ${projects.map(p => `<a href="#${esc(p.id)}" data-section="${esc(p.id)}">${esc(p.navLabel || p.name)}</a>`).join("")}
             <a href="#about" data-section="about">About</a>
-            <a href="#archive" data-section="archive">Archive</a>
           </nav>
           <div class="ext-nav">
             <a href="${esc(person.githubUrl)}" target="_blank" rel="noreferrer">GitHub ↗</a>
