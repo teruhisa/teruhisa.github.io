@@ -80,7 +80,15 @@ class ProductionSiteTests(unittest.TestCase):
         with urllib.request.urlopen(self._url("/app.js")) as resp:
             self.assertEqual(resp.status, 200)
             js = resp.read().decode("utf-8")
-            for marker in ("section-nav", "IntersectionObserver", "LinkedIn Profile", "./projects.json"):
+            for marker in (
+                "section-nav",
+                "IntersectionObserver",
+                "LinkedIn Profile",
+                "./projects.json",
+                "event.preventDefault()",
+                "history.replaceState",
+                "scrollToSection",
+            ):
                 self.assertIn(marker, js)
             self.assertNotIn('data-section="archive"', js)
             self.assertNotIn("No. 0", js)

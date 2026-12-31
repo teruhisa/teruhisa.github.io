@@ -61,7 +61,7 @@
               <div class="spread-media">
                 <figure>
                   <div class="media-stage ${p.frameMode === "contain" ? "contain" : "cover"}">
-                    <img src="${esc(p.image)}" alt="${esc(p.imageAlt || p.name)}" loading="${i === 0 ? "eager" : "lazy"}" />
+                    <img src="${esc(p.image)}" alt="${esc(p.imageAlt || p.name)}" decoding="async" />
                   </div>
                   <figcaption>
                     <span>${esc(p.platform)}</span>
@@ -96,7 +96,7 @@
             </ul>
           </div>
 
-          <div id="archive" style="scroll-margin-top:84px;">
+          <div id="archive">
             <h3>Earlier Archive</h3>
             <ul class="archive-list">
               ${archive.map(a => `
@@ -115,15 +115,75 @@
 
     const navLinks = Array.from(document.querySelectorAll(".section-nav a[data-section]"));
     const sections = navLinks.map(a => document.getElementById(a.dataset.section)).filter(Boolean);
+    const headerEl = document.querySelector(".site-header");
+    const prefersReducedMotion =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let programmaticScrollUntil = 0;
+
+    function setActiveNav(sectionId) {
+      navLinks.forEach(a => a.classList.toggle("active", a.dataset.section === sectionId));
+    }
+
+    function scrollToSection(sectionId, { instant = false, updateHash = true } = {}) {
+      const behavior = instant || prefersReducedMotion ? "auto" : "smooth";
+      if (!sectionId || sectionId === "top") {
+        programmaticScrollUntil = Date.now() + 700;
+        setActiveNav("");
+        window.scrollTo({ top: 0, behavior });
+        if (updateHash && window.history && typeof window.history.replaceState === "function") {
+          window.history.replaceState(null, "", window.location.pathname + window.location.search);
+        }
+        return true;
+      }
+
+      const target = document.getElementById(sectionId);
+      if (!target) return false;
+
+      const headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 0;
+      const targetTop = Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - headerHeight));
+      programmaticScrollUntil = Date.now() + 800;
+      setActiveNav(sectionId);
+      window.scrollTo({ top: targetTop, behavior });
+
+      if (updateHash && window.history && typeof window.history.replaceState === "function") {
+        window.history.replaceState(null, "", `#${sectionId}`);
+      }
+      return true;
+    }
+
+    // Intercept all in-page shortcut links so mobile browsers never trigger reloads or broken hash jumps.
+    root.addEventListener("click", event => {
+      const origin = event.target instanceof Element ? event.target : event.target?.parentElement;
+      const link = origin ? origin.closest('a[href^="#"]') : null;
+      if (!link) return;
+      const href = link.getAttribute("href") || "";
+      const sectionId = href.slice(1);
+      if (!sectionId) return;
+      event.preventDefault();
+      scrollToSection(sectionId, { instant: false, updateHash: true });
+    });
+
+    window.addEventListener("hashchange", () => {
+      const id = (window.location.hash || "").slice(1);
+      if (id) scrollToSection(id, { instant: false, updateHash: false });
+    });
+
+    if (window.location.hash) {
+      const initialId = window.location.hash.slice(1);
+      requestAnimationFrame(() => scrollToSection(initialId, { instant: true, updateHash: false }));
+    }
 
     if ("IntersectionObserver" in window && sections.length) {
       const obs = new IntersectionObserver(
         entries => {
+          if (Date.now() < programmaticScrollUntil) return;
           const visible = entries
             .filter(e => e.isIntersecting)
             .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
           if (!visible) return;
-          navLinks.forEach(a => a.classList.toggle("active", a.dataset.section === visible.target.id));
+          setActiveNav(visible.target.id);
         },
         { rootMargin: "-20% 0px -60% 0px", threshold: [0.1, 0.35, 0.6] }
       );
@@ -132,7 +192,7 @@
   }
 
   try {
-    const res = await fetch("./projects.json", { cache: "no-cache" });
+    const res = await fetch("./projects.json");
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     render(data);
